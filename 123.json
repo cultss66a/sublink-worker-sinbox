@@ -1,0 +1,957 @@
+{
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_proxy",
+        "address": "tcp://1.1.1.1",
+        "address_resolver": "dns_resolver",
+        "strategy": "ipv4_only",
+        "detour": "🚀 节点选择"
+      },
+      {
+        "tag": "dns_direct",
+        "address": "https://dns.alidns.com/dns-query",
+        "address_resolver": "dns_resolver",
+        "strategy": "ipv4_only",
+        "detour": "DIRECT"
+      },
+      {
+        "tag": "dns_resolver",
+        "address": "223.5.5.5",
+        "detour": "DIRECT"
+      },
+      {
+        "tag": "dns_success",
+        "address": "rcode://success"
+      },
+      {
+        "tag": "dns_refused",
+        "address": "rcode://refused"
+      },
+      {
+        "tag": "dns_fakeip",
+        "address": "fakeip"
+      }
+    ],
+    "rules": [
+      {
+        "outbound": "any",
+        "server": "dns_resolver"
+      },
+      {
+        "rule_set": "geolocation-!cn",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "dns_fakeip"
+      },
+      {
+        "rule_set": "geolocation-!cn",
+        "query_type": [
+          "CNAME"
+        ],
+        "server": "dns_proxy"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA",
+          "CNAME"
+        ],
+        "invert": true,
+        "server": "dns_refused",
+        "disable_cache": true
+      }
+    ],
+    "final": "dns_direct",
+    "independent_cache": true,
+    "fakeip": {
+      "enabled": true,
+      "inet4_range": "198.18.0.0/15",
+      "inet6_range": "fc00::/18"
+    }
+  },
+  "ntp": {
+    "enabled": true,
+    "server": "time.apple.com",
+    "server_port": 123,
+    "interval": "30m"
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "0.0.0.0",
+      "listen_port": 2080
+    },
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": "172.19.0.1/30",
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "mixed"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "🚀 节点选择",
+      "outbounds": [
+        "⚡ 自动选择",
+        "剩余流量：197.07 GB",
+        "距离下次重置剩余：18 天",
+        "套餐到期：2026-08-20",
+        "新加坡01|流媒体",
+        "新加坡02|流媒体",
+        "新加坡03|流媒体",
+        "新加坡04|流媒体",
+        "日本01",
+        "日本02",
+        "日本03",
+        "日本04",
+        "美国01",
+        "美国02",
+        "新加坡05|流媒体",
+        "新加坡06|流媒体",
+        "新加坡07|流媒体",
+        "新加坡08|流媒体",
+        "日本05",
+        "日本06",
+        "日本07",
+        "日本08",
+        "美国03",
+        "美国04",
+        "邀请好友返利60%",
+        "官网：tejiajichang.com",
+        "tg群组: https",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "⚡ 自动选择",
+      "outbounds": [
+        "剩余流量：197.07 GB",
+        "距离下次重置剩余：18 天",
+        "套餐到期：2026-08-20",
+        "新加坡01|流媒体",
+        "新加坡02|流媒体",
+        "新加坡03|流媒体",
+        "新加坡04|流媒体",
+        "日本01",
+        "日本02",
+        "日本03",
+        "日本04",
+        "美国01",
+        "美国02",
+        "新加坡05|流媒体",
+        "新加坡06|流媒体",
+        "新加坡07|流媒体",
+        "新加坡08|流媒体",
+        "日本05",
+        "日本06",
+        "日本07",
+        "日本08",
+        "美国03",
+        "美国04",
+        "邀请好友返利60%",
+        "官网：tejiajichang.com",
+        "tg群组: https"
+      ]
+    },
+    {
+      "type": "direct",
+      "tag": "DIRECT"
+    },
+    {
+      "type": "vless",
+      "tag": "剩余流量：197.07 GB",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "WEttTimK6Q9qB8cd2AQ8kyDJOVfKAlPIl5E1T7-q0Dw",
+          "short_id": "1afbe06d"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "距离下次重置剩余：18 天",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "WEttTimK6Q9qB8cd2AQ8kyDJOVfKAlPIl5E1T7-q0Dw",
+          "short_id": "1afbe06d"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "套餐到期：2026-08-20",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "WEttTimK6Q9qB8cd2AQ8kyDJOVfKAlPIl5E1T7-q0Dw",
+          "short_id": "1afbe06d"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "新加坡01|流媒体",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "WEttTimK6Q9qB8cd2AQ8kyDJOVfKAlPIl5E1T7-q0Dw",
+          "short_id": "1afbe06d"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "新加坡02|流媒体",
+      "server": "sg002.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "1cs7mxEcoVKwcYepAnKgqHAFhRxPv6aO3tv7lNhwLDQ",
+          "short_id": "46bf6ea0"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "新加坡03|流媒体",
+      "server": "sg003.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "hBXQa1tSoP0jjIezHxeyKhf1YKxe8CoBHoxvIxEJuAc",
+          "short_id": "2c5ecaae"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "新加坡04|流媒体",
+      "server": "sg004.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "Bkxd25PPovqeYw6AevM-L266KM2kLDJomgmorzvGFmM",
+          "short_id": "2c846487"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "日本01",
+      "server": "jp001.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "opaO8sUF9JU5hP2wRoUgS6aWxFLfen83in6ZWJMonG4",
+          "short_id": "b92b2a09"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "日本02",
+      "server": "jp002.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "yNOemxnmT-HQ2HiR9fdHSN2B8HpHsRyMIsir_iAlaHE",
+          "short_id": "5c3c9f11"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "日本03",
+      "server": "jp003.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "4DQqVav-gK4Y1cMDDt4qyVpQf0GB6NkPgCPnjwude3c",
+          "short_id": "d3b6f0c3"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "日本04",
+      "server": "jp004.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "lbOfuIKCBPcQH4AEnwnPw1LNxWrl-Bul6KU99H240Fc",
+          "short_id": "abae4722"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "美国01",
+      "server": "us001.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "zWY5WwfH-Q8xvLZAr28WjRVk05L4WCp4B7F1lWPM0A8",
+          "short_id": "c1839f26"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "vless",
+      "tag": "美国02",
+      "server": "us002.421421.xyz",
+      "server_port": 20230,
+      "uuid": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.nvidia.com",
+        "insecure": false,
+        "reality": {
+          "enabled": true,
+          "public_key": "Bq_RQyPwxp7zTYywC37jLxmcjV9npNN6H6_1d_R6GT0",
+          "short_id": "c9916730"
+        },
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "tj"
+      },
+      "network": "tcp"
+    },
+    {
+      "type": "trojan",
+      "tag": "新加坡05|流媒体",
+      "server": "sg005.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "新加坡06|流媒体",
+      "server": "sg006.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "新加坡07|流媒体",
+      "server": "sg007.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "新加坡08|流媒体",
+      "server": "sg008.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "日本05",
+      "server": "jp005.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "日本06",
+      "server": "jp006.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "日本07",
+      "server": "jp007.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "日本08",
+      "server": "jp008.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "美国03",
+      "server": "us003.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "美国04",
+      "server": "us004.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "邀请好友返利60%",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "官网：tejiajichang.com",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "tg群组: https",
+      "server": "sg001.421421.xyz",
+      "server_port": 20230,
+      "password": "a70fd7b9-088c-4451-84fd-d2afc1ddf265",
+      "network": "tcp",
+      "tcp_fast_open": false,
+      "tls": {
+        "enabled": true,
+        "server_name": "www.alibaba.com",
+        "insecure": true
+      },
+      "transport": {
+        "type": "ws"
+      }
+    },
+    {
+      "type": "selector",
+      "tag": "🏠 私有网络",
+      "outbounds": [
+        "🚀 节点选择",
+        "剩余流量：197.07 GB",
+        "距离下次重置剩余：18 天",
+        "套餐到期：2026-08-20",
+        "新加坡01|流媒体",
+        "新加坡02|流媒体",
+        "新加坡03|流媒体",
+        "新加坡04|流媒体",
+        "日本01",
+        "日本02",
+        "日本03",
+        "日本04",
+        "美国01",
+        "美国02",
+        "新加坡05|流媒体",
+        "新加坡06|流媒体",
+        "新加坡07|流媒体",
+        "新加坡08|流媒体",
+        "日本05",
+        "日本06",
+        "日本07",
+        "日本08",
+        "美国03",
+        "美国04",
+        "邀请好友返利60%",
+        "官网：tejiajichang.com",
+        "tg群组: https"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🔒 国内服务",
+      "outbounds": [
+        "🚀 节点选择",
+        "剩余流量：197.07 GB",
+        "距离下次重置剩余：18 天",
+        "套餐到期：2026-08-20",
+        "新加坡01|流媒体",
+        "新加坡02|流媒体",
+        "新加坡03|流媒体",
+        "新加坡04|流媒体",
+        "日本01",
+        "日本02",
+        "日本03",
+        "日本04",
+        "美国01",
+        "美国02",
+        "新加坡05|流媒体",
+        "新加坡06|流媒体",
+        "新加坡07|流媒体",
+        "新加坡08|流媒体",
+        "日本05",
+        "日本06",
+        "日本07",
+        "日本08",
+        "美国03",
+        "美国04",
+        "邀请好友返利60%",
+        "官网：tejiajichang.com",
+        "tg群组: https"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🌐 非中国",
+      "outbounds": [
+        "🚀 节点选择",
+        "剩余流量：197.07 GB",
+        "距离下次重置剩余：18 天",
+        "套餐到期：2026-08-20",
+        "新加坡01|流媒体",
+        "新加坡02|流媒体",
+        "新加坡03|流媒体",
+        "新加坡04|流媒体",
+        "日本01",
+        "日本02",
+        "日本03",
+        "日本04",
+        "美国01",
+        "美国02",
+        "新加坡05|流媒体",
+        "新加坡06|流媒体",
+        "新加坡07|流媒体",
+        "新加坡08|流媒体",
+        "日本05",
+        "日本06",
+        "日本07",
+        "日本08",
+        "美国03",
+        "美国04",
+        "邀请好友返利60%",
+        "官网：tejiajichang.com",
+        "tg群组: https"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🐟 漏网之鱼",
+      "outbounds": [
+        "🚀 节点选择",
+        "剩余流量：197.07 GB",
+        "距离下次重置剩余：18 天",
+        "套餐到期：2026-08-20",
+        "新加坡01|流媒体",
+        "新加坡02|流媒体",
+        "新加坡03|流媒体",
+        "新加坡04|流媒体",
+        "日本01",
+        "日本02",
+        "日本03",
+        "日本04",
+        "美国01",
+        "美国02",
+        "新加坡05|流媒体",
+        "新加坡06|流媒体",
+        "新加坡07|流媒体",
+        "新加坡08|流媒体",
+        "日本05",
+        "日本06",
+        "日本07",
+        "日本08",
+        "美国03",
+        "美国04",
+        "邀请好友返利60%",
+        "官网：tejiajichang.com",
+        "tg群组: https"
+      ]
+    }
+  ],
+  "route": {
+    "rule_set": [
+      {
+        "tag": "geolocation-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lyc8503/sing-box-rules/refs/heads/rule-set-geosite/geosite-geolocation-cn.srs"
+      },
+      {
+        "tag": "cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lyc8503/sing-box-rules/refs/heads/rule-set-geosite/geosite-cn.srs"
+      },
+      {
+        "tag": "geolocation-!cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lyc8503/sing-box-rules/refs/heads/rule-set-geosite/geosite-geolocation-!cn.srs"
+      },
+      {
+        "tag": "private-ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lyc8503/sing-box-rules/refs/heads/rule-set-geoip/geoip-private.srs"
+      },
+      {
+        "tag": "cn-ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://gh-proxy.com/https://raw.githubusercontent.com/lyc8503/sing-box-rules/refs/heads/rule-set-geoip/geoip-cn.srs"
+      }
+    ],
+    "rules": [
+      {
+        "clash_mode": "direct",
+        "outbound": "DIRECT"
+      },
+      {
+        "clash_mode": "global",
+        "outbound": "🚀 节点选择"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "rule_set": [
+          "geolocation-cn",
+          "cn"
+        ],
+        "outbound": "🔒 国内服务"
+      },
+      {
+        "rule_set": [
+          "geolocation-!cn"
+        ],
+        "outbound": "🌐 非中国"
+      },
+      {
+        "rule_set": [
+          "private-ip"
+        ],
+        "outbound": "🏠 私有网络"
+      },
+      {
+        "rule_set": [
+          "cn-ip"
+        ],
+        "outbound": "🔒 国内服务"
+      }
+    ],
+    "auto_detect_interface": true,
+    "final": "🐟 漏网之鱼"
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true
+    }
+  }
+}
